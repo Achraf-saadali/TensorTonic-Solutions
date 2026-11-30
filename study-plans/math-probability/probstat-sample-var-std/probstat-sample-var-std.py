@@ -4,18 +4,10 @@ def sample_var_std(x: list) -> dict:
     """
     Returns sample variance and standard deviation as Python floats.
     """
-
-
-    X  , N = np.asarray(x , dtype = np.float64) , len(x)
-
-    mean = np.mean(X)
-    variance = (1/(N-1))*np.sum( (X-mean)**2 )
-
-    std_dev = variance**(1/2)
+    x = np.asarray(x , dtype = np.float64)
 
     return {
-        "variance" : variance , 
-        "std_dev" : std_dev
+        
+        "variance" : np.var(x , ddof = 1),
+        "std_dev" : np.var(x ,ddof = 1)**(1/2)
     }
-    
-    

@@ -112,6 +112,13 @@ Verified machine learning implementations completed on [TensorTonic](https://www
 | Implement Softmax Function | Implement numerically stable softmax by shifting logits before exponentiation and normalizing probabilities. | https://www.tensortonic.com/problems/softmax-function |
 | One-Sample t-Test | Compute a one-sample t-statistic in NumPy using the sample mean, Bessel-corrected deviation, and hypothesized mean. | https://www.tensortonic.com/problems/t-test-one-sample |
 | Xavier Initialization | Scale raw weights into the Xavier uniform range using a bound derived from fan-in and fan-out. | https://www.tensortonic.com/problems/xavier-initialization |
+| Split Documents into Retrieval Chunks |  | https://www.tensortonic.com/projects/rag-agent/rag-load-documents |
+| Advance the Agent State |  | https://www.tensortonic.com/projects/react-agent/react-advance-state |
+| Authorize a Tool Call |  | https://www.tensortonic.com/projects/react-agent/react-authorize-tool |
+| Dispatch a Tool Call |  | https://www.tensortonic.com/projects/react-agent/react-dispatch-tool |
+| Evaluate an Agent Trajectory |  | https://www.tensortonic.com/projects/react-agent/react-evaluate-trajectory |
+| Parse a ReAct Step |  | https://www.tensortonic.com/projects/react-agent/react-parse-step |
+| Run the ReAct Loop |  | https://www.tensortonic.com/projects/react-agent/react-run-loop |
 
 View my verified ML profile: [TensorTonic profile](https://www.tensortonic.com/profile/achraf)
 <!-- tensortonic:end -->
