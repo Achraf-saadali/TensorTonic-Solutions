@@ -13,8 +13,7 @@ def linear_regression_gradient(X: list, y: list, w: list) -> dict:
     loss = lambda u : (y-X@u).T@(y-X@u)
     analytical_gr = -2*X.T@(y-X@w)
     
-    h = 1e-5
-    numerical_gradient = (-2*y.T + (X@w).T)@X + h*X.T@X@((w+h)/h)
+    
     return {
         "loss" : loss(w) ,
         "analytical_gradient" :analytical_gr , 
