@@ -9,5 +9,5 @@ def sample_var_std(x: list) -> dict:
     return {
         
         "variance" : np.var(x , ddof = 1),
-        "std_dev" : np.var(x ,ddof = 1)**(1/2)
+        "std_dev" : np.std(x , ddof = 1)
     }
