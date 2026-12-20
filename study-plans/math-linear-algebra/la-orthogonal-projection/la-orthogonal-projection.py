@@ -7,18 +7,10 @@ def projection_matrix(A: list) -> np.ndarray:
     A = np.asarray(A , dtype = np.float64)
 
     C = A.T@A
-    def comatrice(C):
-        n = C.shape[0]
-        cof = np.zeros((n, n))
-    
-        for i in range(n):
-            for j in range(n):
-                minor = np.delete(np.delete(C, i, axis=0), j, axis=1)
-                cof[i, j] = (-1)**(i+j) * np.linalg.det(minor)
-    
-        return cof
 
-    inv = comatrice(C).T / np.linalg.det(C)
+    
+    
+    inv = np.linalg.solve(C , np.eye(C.shape[0]))
     
 
     return A@inv@A.T
