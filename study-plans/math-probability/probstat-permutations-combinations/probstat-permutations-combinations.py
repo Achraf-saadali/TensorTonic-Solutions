@@ -1,13 +1,13 @@
 def perms_and_combs(n: int, r: int) -> list:
-    def factorial(value: int) -> int:
-        result = 1
-        for current in range(2, value + 1):
-            result *= current
-        return result
-
-    n_factorial = factorial(n)
-    r_factorial = factorial(r)
-    remainder_factorial = factorial(n - r)
-    permutations = n_factorial // remainder_factorial
-    combinations = n_factorial // (r_factorial * remainder_factorial)
-    return [permutations, combinations, n_factorial]
+    """
+    Returns permutations, combinations, and n factorial as integers.
+    """
+    def fac(x: int):
+        if x == 0 :
+            return 1
+        ans = x
+        while x > 1:
+            x -=1
+            ans = ans*x
+        return ans
+    return [fac(n)//(fac(n-r)), fac(n)//(fac(n-r)*fac(r)), fac(n)]
