@@ -1,87 +1,34 @@
-## <span style="font-size: 20px;">Mean, Median, and Mode</span>
+# Mean, Median, Mode
 
-The three **measures of central tendency** summarize a dataset with a single representative value. Each captures a different notion of "center," and choosing the right one depends on data distribution and the problem at hand.
+A single value can describe the balance point of a dataset, the middle of its sorted values or the most frequent observation. These three ideas of **center** can give different answers even for a handful of numbers.
 
----
+## How one large value changes the center
 
-## Definitions and Formulas
+Consider the sorted values $2,2,4,6,16$. Their **mean** shares the total equally among all five observations. For $n$ observations $x_1,\ldots,x_n$, that balance point is
 
-**Mean (Arithmetic Average):**
+$$
+\bar{x}=\frac{1}{n}\sum_{i=1}^n x_i.
+$$
 
-$$\bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i$$
+Here the sum is $30$, so the mean is $6$. Replacing $16$ with $66$ raises the total by $50$ and the mean by $10$. Every value contributes to the mean, even one far outside the main cluster.
 
-The mean is the balance point of the data - if the dataset were placed on a number line, the mean is where it would balance perfectly. It uses every data point, making it sensitive to all values.
+The **median** is $4$ in both cases. Moving the largest value farther away leaves the middle position unchanged. For an even number of observations the center lies between two positions. For example, removing the largest observation leaves $2,2,4,6$, whose median is $(2+4)/2=3$.
 
-**Median:**
+## When several values are equally common
 
-The median is the middle value when data is sorted. For $n$ observations:
+The **mode** is a value with the highest frequency. In the original five observations, $2$ occurs twice and every other value occurs once. This makes $2$ the unique mode. Counting occurrences also works for unordered categories such as colors, where an average would have no meaning.
 
-$$\text{median} = \begin{cases} x_{(n+1)/2} & \text{if } n \text{ is odd} \\ \frac{x_{n/2} + x_{n/2+1}}{2} & \text{if } n \text{ is even} \end{cases}$$
+For $2,2,5,5$ both $2$ and $5$ are modes. The exercise selects the smaller one, $2$. If every value occurs once, every value ties under this rule.
 
-The median divides the sorted data into two equal halves. It depends only on rank order, not magnitude, making it robust to outliers.
+Negating the data gives $-2,-2,-5,-5$. The frequencies stay the same, but the order reverses, so the selected mode becomes $-5$. The mean and median change sign directly. For a tied mode the selection depends on the order **after** the transformation.
 
-**Mode:**
+## Choosing a summary
 
-The mode is the value that appears most frequently:
+For a budget, the mean lets you recover the total by multiplying by the count. For a typical wait time, the median can be more informative when a few waits last hours. For the most common response to a survey, frequencies matter. Two equally frequent groups can even put the mean and median between groups, where few observations lie.
 
-$$\text{mode} = \arg\max_{v} \text{count}(x_i = v)$$
+## Common mistakes to avoid
 
-A dataset can be unimodal (one mode), bimodal (two modes), or multimodal. The mode is the only measure applicable to categorical data.
-
----
-
-## Intuition: When to Use Each
-
-| Measure | Best for | Weakness |
-|---------|----------|----------|
-| Mean | Symmetric, outlier-free data | Pulled by extreme values |
-| Median | Skewed data, ordinal scales | Ignores magnitude of values |
-| Mode | Categorical data, finding peaks | May not exist or be unique |
-
-Consider household incomes: a few billionaires inflate the mean dramatically, but the median remains stable. This is why economic reports often prefer the median.
-
----
-
-## Relationship in Skewed Distributions
-
-For unimodal distributions, the three measures relate to skewness:
-
-- **Right-skewed** (positive skew): $\text{mode} < \text{median} < \text{mean}$
-- **Symmetric**: $\text{mean} = \text{median} = \text{mode}$
-- **Left-skewed** (negative skew): $\text{mean} < \text{median} < \text{mode}$
-
-An empirical approximation (Pearson's rule) states: $\text{mean} - \text{mode} \approx 3(\text{mean} - \text{median})$.
-
----
-
-## Properties
-
-- The mean minimizes the sum of squared deviations: $\bar{x} = \arg\min_c \sum(x_i - c)^2$
-- The median minimizes the sum of absolute deviations: $\text{median} = \arg\min_c \sum|x_i - c|$
-- The mean is a linear operator: $\text{mean}(ax + b) = a \cdot \text{mean}(x) + b$
-- Adding a constant shifts all three measures by that constant
-- Multiplying by a constant scales all three measures by that constant
-
----
-
-## Applications in Machine Learning
-
-**Data Exploration:** Comparing mean and median reveals skewness without plotting - a large gap suggests outliers or heavy tails.
-
-**Imputation of Missing Values:** Mean imputation preserves the overall average but can distort variance. Median imputation is preferred for skewed features. Mode imputation is standard for categorical columns.
-
-**Feature Engineering:** Replacing raw values with deviations from the mean (centering) is a prerequisite for PCA and many linear models. Group-level means or medians serve as powerful aggregate features.
-
-**Loss Functions:** Mean Squared Error (MSE) minimization yields the conditional mean. Mean Absolute Error (MAE) minimization yields the conditional median - more robust for noisy targets. The mode corresponds to the maximum of the predicted density.
-
-**Anomaly Detection:** Observations far from the median (in terms of MAD - median absolute deviation) are candidate anomalies. This is more robust than using mean and standard deviation.
-
-**Weighted Variants:** In many ML contexts, observations carry different weights. The weighted mean is $\bar{x}_w = \sum w_i x_i / \sum w_i$. This arises naturally in kernel density estimation, attention mechanisms, and boosting algorithms where misclassified samples receive higher weight.
-
----
-
-## Common Pitfalls
-
-- **Mean of ratios vs ratio of means:** $\text{mean}(a_i/b_i) \neq \text{mean}(a_i)/\text{mean}(b_i)$. This distinction matters when averaging percentages, rates, or normalized metrics across groups of different sizes.
-- **Simpson's paradox:** A trend that appears in several groups can reverse when the groups are combined. Always check whether aggregation obscures group-level patterns.
-- **Multimodal data:** When data has multiple clusters, none of the three measures may represent any cluster well. Always visualize before summarizing.
+- **Discarding repeated values.** Each occurrence contributes to the mean and can shift the median.
+- **Taking the middle of the original list.** The median depends on numerical order, so rearranging the input must leave it unchanged.
+- **Choosing one middle observation.** For an even count, the median can fall between two distinct values.
+- **Choosing the first value to reach the highest count.** A smaller value can reach that same count later.
